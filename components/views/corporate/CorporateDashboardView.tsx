@@ -1,3 +1,4 @@
+
 // components/views/corporate/CorporateDashboardView.tsx
 import React, { useContext, useState, useEffect, useMemo } from 'react';
 import { DataContext } from '../../../context/DataContext';
@@ -5,7 +6,8 @@ import Card from '../../Card';
 import { View } from '../../../types';
 import { GoogleGenAI } from '@google/genai';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Legend, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
-import IntegrationCodex from '../../IntegrationCodex';
+// FIX: Changed to named import for IntegrationCodex
+import { IntegrationCodex } from '../../IntegrationCodex';
 
 interface CorporateDashboardViewProps {
     setActiveView: (view: View) => void;
@@ -46,6 +48,7 @@ const CorporateDashboardView: React.FC<CorporateDashboardViewProps> = ({ setActi
                 const dataSummary = `Pending Approvals: ${summaryStats.pendingApprovals}, Overdue Invoices: ${summaryStats.overdueInvoices}, Open Compliance Cases: ${summaryStats.openCases}, New Anomalies: ${summaryStats.newAnomalies}. Recent spending is focused on: ${chartData.map(d=>d.name).join(', ')}.`;
                 const prompt = `You are a corporate finance AI controller. Based on the following summary, provide a single, concise (1-2 sentences) strategic recommendation or observation for the finance manager. Summary:\n${dataSummary}`;
                 
+                // FIX: Use a current, valid model name as per documentation.
                 const response = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: prompt });
                 setAiInsight(response.text);
             } catch (error) {

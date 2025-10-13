@@ -44,7 +44,7 @@ const LicensingView: React.FC = () => {
                     <div className="p-4 border-b border-gray-700"><h3 className="text-lg font-semibold text-white">AI Compliance Checker</h3></div>
                     <div className="p-6 space-y-4">
                         <textarea value={featureDesc} onChange={e => setFeatureDesc(e.target.value)} className="w-full h-24 bg-gray-700/50 p-2 rounded" />
-                        <button onClick={handleCheckCompliance} disabled={isLoading} className="w-full py-2 bg-cyan-600 rounded disabled:opacity-50">{isLoading ? 'Checking...' : 'Check Compliance'}</button>
+                        <button onClick={handleCheckCompliance} disabled={isLoading} className="w-full py-2 bg-cyan-600 hover:bg-cyan-700 rounded-lg disabled:opacity-50">{isLoading ? 'Checking...' : 'Check Compliance'}</button>
                         {complianceReport && <div className="p-3 bg-gray-900/50 rounded whitespace-pre-line text-sm">{complianceReport}</div>}
                     </div>
                 </div>

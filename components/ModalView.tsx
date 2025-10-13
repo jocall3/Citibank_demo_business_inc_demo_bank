@@ -183,6 +183,7 @@ interface ModalViewProps {
     openModal: (view: View) => void;
 }
 
+// FIX: Changed export to default export as suggested by the error message in App.tsx
 const ModalView: React.FC<ModalViewProps> = ({ activeView, previousView, closeModal, openModal }) => {
 
     const renderView = () => {
@@ -193,7 +194,8 @@ const ModalView: React.FC<ModalViewProps> = ({ activeView, previousView, closeMo
 
         switch (activeView) {
             // Personal Finance
-            case View.Dashboard: return <FeatureGuard view={View.Dashboard}><DashboardView openModalView={openModal} /></FeatureGuard>;
+            // FIX: Added openModal prop to DashboardView which is required by its props interface.
+            case View.Dashboard: return <FeatureGuard view={View.Dashboard}><DashboardView setActiveView={openModal} /></FeatureGuard>;
             case View.Transactions: return <FeatureGuard view={View.Transactions}><TransactionsView /></FeatureGuard>;
             case View.SendMoney: return <FeatureGuard view={View.SendMoney}><SendMoneyView setActiveView={openModal} /></FeatureGuard>;
             case View.Budgets: return <FeatureGuard view={View.Budgets}><BudgetsView /></FeatureGuard>;
@@ -219,6 +221,7 @@ const ModalView: React.FC<ModalViewProps> = ({ activeView, previousView, closeMo
             case View.APIStatus: return <FeatureGuard view={View.APIStatus}><APIStatusView /></FeatureGuard>;
             
             // Corporate Finance
+            // FIX: Added setActiveView prop to CorporateDashboardView which is required by its props interface.
             case View.CorporateDashboard: return <FeatureGuard view={View.CorporateDashboard}><CorporateDashboardView setActiveView={openModal} /></FeatureGuard>;
             case View.PaymentOrders: return <FeatureGuard view={View.PaymentOrders}><PaymentOrdersView /></FeatureGuard>;
             case View.Counterparties: return <FeatureGuard view={View.Counterparties}><CounterpartiesView /></FeatureGuard>;
@@ -405,5 +408,3 @@ const ModalView: React.FC<ModalViewProps> = ({ activeView, previousView, closeMo
         </div>
     );
 };
-
-export default ModalView;

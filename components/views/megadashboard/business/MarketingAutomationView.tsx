@@ -15,11 +15,18 @@ const MarketingAutomationView: React.FC = () => {
     const [adCopy, setAdCopy] = useState('');
     const [isLoading, setIsLoading] = useState(false);
 
-    const kpiData = useMemo(() => ({
-        leads: marketingCampaigns.reduce((sum, c) => sum + (c.revenueGenerated / 100), 0),
-        conversionRate: (marketingCampaigns.reduce((sum, c) => sum + c.revenueGenerated, 0) / marketingCampaigns.reduce((sum, c) => sum + c.cost, 0)),
-        cpc: marketingCampaigns.reduce((sum, c) => sum + c.cost, 0) / marketingCampaigns.reduce((sum, c) => sum + (c.revenueGenerated / 100), 0),
-    }), [marketingCampaigns]);
+    const kpiData = useMemo(() => {
+        if (marketingCampaigns.length === 0) return { leads: 0, conversionRate: 0, cpc: 0 };
+        const totalRevenue = marketingCampaigns.reduce((sum, c) => sum + c.revenueGenerated, 0);
+        const totalCost = marketingCampaigns.reduce((sum, c) => sum + c.cost, 0);
+        const totalLeads = marketingCampaigns.reduce((sum, c) => sum + (c.revenueGenerated / 100), 0); // Mock leads
+
+        return {
+            leads: totalLeads,
+            conversionRate: totalCost > 0 ? totalRevenue / totalCost : 0,
+            cpc: totalLeads > 0 ? totalCost / totalLeads : 0,
+        };
+    }, [marketingCampaigns]);
 
     const handleGenerateCopy = async () => {
         setIsLoading(true); setAdCopy('');
@@ -56,7 +63,7 @@ const MarketingAutomationView: React.FC = () => {
                         <div className="p-4 border-b border-gray-700"><h3 className="text-lg font-semibold text-white">AI Ad Copy Generator</h3></div>
                         <div className="p-6 space-y-4">
                             <input type="text" value={productDesc} onChange={e => setProductDesc(e.target.value)} className="w-full bg-gray-700/50 p-2 rounded" />
-                            <button onClick={handleGenerateCopy} disabled={isLoading} className="w-full py-2 bg-cyan-600 rounded disabled:opacity-50">{isLoading ? 'Generating...' : 'Generate Copy'}</button>
+                            <button onClick={handleGenerateCopy} disabled={isLoading} className="w-full py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg disabled:opacity-50">{isLoading ? 'Generating...' : 'Generate Copy'}</button>
                             {adCopy && <div className="p-3 bg-gray-900/50 rounded whitespace-pre-line text-sm">{adCopy}</div>}
                         </div>
                     </div>

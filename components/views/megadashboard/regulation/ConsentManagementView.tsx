@@ -1,4 +1,3 @@
-
 // components/views/megadashboard/regulation/ConsentManagementView.tsx
 import React, { useContext, useState } from 'react';
 import Card from '../../../Card';

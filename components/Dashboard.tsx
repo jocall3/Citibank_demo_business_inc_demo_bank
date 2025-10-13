@@ -1,4 +1,17 @@
 import React, { useState, useEffect, useRef, createContext, useContext, useReducer, useCallback, useMemo } from 'react';
+import { CorporateCommandView } from '/components/views/corporate/CorporateCommandView';
+import { PlanetaryPresenceMap } from '/components/views/universe/PlanetaryPresenceMap';
+import { FinancialOverview } from '/components/views/universe/FinancialOverview';
+import { AIIntegrationPanel } from '/components/views/universe/AIIntegrationPanel';
+import { StrategicDirectivesPanel } from '/components/views/universe/StrategicDirectivesPanel';
+import { RiskThreatPanel } from '/components/views/universe/RiskThreatPanel';
+import { SupplyChainDashboard } from '/components/views/universe/SupplyChainDashboard';
+import { InnovationPortfolioPanel } from '/components/views/universe/InnovationPortfolioPanel';
+import { ESGPanel } from '/components/views/universe/ESGPanel';
+import { GalacticEventStream } from '/components/views/universe/GalacticEventStream';
+import { MetaplayerEconomyPanel } from '/components/views/universe/MetaplayerEconomyPanel';
+import { DigitalTwinPanel } from '/components/views/universe/DigitalTwinPanel';
+import { QENetworkMonitor } from '/components/views/universe/QENetworkMonitor';
 
 // --- Core Data Models and Types (The Universe's Building Blocks) ---
 export type UserRole = 'admin' | 'power_user' | 'standard' | 'guest' | 'developer' | 'ai_assistant' | 'quantum_engineer' | 'bio_specialist' | 'metaverse_architect' | 'dao_member';
@@ -2554,4 +2567,10 @@ export const Dashboard: React.FC = () => {
       )}
 
       <footer className="bg-gray-900 text-gray-500 text-xs p-2 text-center border-t border-gray-700 fixed bottom-0 w-full z-50">
-        Universe OS v{config.dashboardVersion} | Status: <span className="text-green-500">All Systems Nominal</span> | Quantum Security: {config.quantumSecurityEnabled ? <span className="text-green-500">ACTIVE</span> : <span className="text-yellow
+        Universe OS v{config.dashboardVersion} | Status: <span className="text-green-500">All Systems Nominal</span> | Quantum Security: {config.quantumSecurityEnabled ? <span className="text-green-500">ACTIVE</span> : <span className="text-yellow-500">INACTIVE</span>}
+      </footer>
+    </div>
+  );
+};
+
+export default Dashboard;

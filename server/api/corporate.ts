@@ -19,17 +19,21 @@ export default (db: Database) => {
 
             const data: { [key: string]: any } = {};
             for (const [key, promise] of Object.entries(dataPromises)) {
-                // FIX: JSON parsing logic should only apply to 'corporateCards' as other tables like 'financialAnomalies' do not have these JSON columns.
                 if (key === 'corporateCards') {
                      const rows: any[] = await promise;
                      const parsedRows = rows.map(row => {
+                        // The 'controls' and 'transactions' columns are stored as JSON strings in the DB.
+                        // We parse them safely, providing default values in case of null/malformed data.
+                        let controls = {};
+                        let transactions = [];
                         try {
-                            // The 'controls' and 'transactions' columns are stored as JSON strings in the DB.
-                            return { ...row, controls: JSON.parse(row.controls), transactions: JSON.parse(row.transactions) };
-                        } catch (e) {
-                             // Gracefully handle cases where JSON might be malformed or null
-                             return { ...row, controls: {}, transactions: [] };
-                        }
+                           if (row.controls) controls = JSON.parse(row.controls);
+                        } catch (e) { console.error(`Failed to parse controls for card ${row.id}`); }
+                        try {
+                           if (row.transactions) transactions = JSON.parse(row.transactions);
+                        } catch (e) { console.error(`Failed to parse transactions for card ${row.id}`); }
+                        
+                        return { ...row, controls, transactions };
                      });
                      data[key] = parsedRows;
                 } else {

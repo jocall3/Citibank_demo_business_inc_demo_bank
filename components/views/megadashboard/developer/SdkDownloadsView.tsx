@@ -69,7 +69,7 @@ const SdkDownloadsView: React.FC = () => {
                                 {isLoading ? 'Generating...' : 'Generate Code'}
                             </button>
                         </div>
-                        <div className="bg-gray-900/50 p-4 rounded-lg max-h-60 overflow-auto">
+                        <div className="bg-gray-900/50 p-4 rounded-lg max-h-60 overflow-y-auto">
                             <pre className="text-xs text-gray-300 whitespace-pre-wrap font-mono">
                                 {isLoading ? 'Generating...' : generatedCode}
                             </pre>

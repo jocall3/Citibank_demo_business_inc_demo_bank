@@ -85,12 +85,9 @@ const WealthTimeline: React.FC = () => {
                 borderColor: '#4b5563',
                 color: '#e5e7eb',
               }}
-              // The 'name' property can be a number, so it must be cast to a string before using string methods.
               formatter={(value: number, name: string | number) => {
                   if (value === null || value === undefined) return null;
                   const formattedValue = `$${Number(value).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0})}`;
-                  // FIX: The 'name' property from the formatter can sometimes be a number, causing a runtime error on string method calls.
-                  // Coercing to a string ensures the component is robust and does not crash.
                   const formattedName = String(name).charAt(0).toUpperCase() + String(name).slice(1);
                   return [formattedValue, formattedName];
                 }

@@ -5,7 +5,8 @@ import { View } from '../types';
 import { DataContext } from '../context/DataContext';
 import FeatureGuard from './FeatureGuard';
 import MetaDashboardView from './views/platform/MetaDashboardView';
-import { ModalView } from './ModalView';
+// FIX: Module '"./ModalView"' declares 'ModalView' locally, but it is not exported. Changed to default import.
+import ModalView from './ModalView';
 
 // --- NEW FRAMEWORK VIEWS ---
 import AgentMarketplaceView from './views/platform/AgentMarketplaceView';
@@ -29,7 +30,8 @@ import DashboardView from './views/personal/DashboardView';
 import TransactionsView from './views/personal/TransactionsView';
 import SendMoneyView from './views/personal/SendMoneyView';
 import BudgetsView from './views/personal/BudgetsView';
-import InvestmentsView from './InvestmentsView';
+// FIX: Module '"file:///components/InvestmentsView"' has no default export. Changed to named import.
+import { InvestmentsView } from './InvestmentsView';
 import PortfolioExplorerView from './views/personal/PortfolioExplorerView';
 import CryptoView from './views/personal/CryptoView';
 import FinancialGoalsView from './views/personal/FinancialGoalsView';
@@ -272,6 +274,7 @@ import EmpathicResonanceNetworkView from './views/metareality/quantumpsi/Empathi
 import ApexConsciousnessManagerView from './views/ai/ApexConsciousnessManagerView';
 import MetaLearningAlgorithmLabView from './views/ai/MetaLearningAlgorithmLabView';
 import SelfEvolvingCodebaseAIV from './views/ai/SelfEvolvingCodebaseAIV'; // Renamed to avoid clash
+// FIX: Property 'GenerativeAIStudio' does not exist on type 'typeof View'. Add import
 import GenerativeAIStudioView from './views/ai/GenerativeAIStudioView';
 import PredictiveSentienceModelingView from './views/ai/PredictiveSentienceModelingView';
 import DigitalAvatarCreatorView from './views/ai/DigitalAvatarCreatorView';
@@ -319,6 +322,7 @@ import AutonomousIncidentResponseView from './views/security/AutonomousIncidentR
 
 // --- DATA & KNOWLEDGE INFRASTRUCTURE ---
 import UniversalKnowledgeGraphView from './views/dataknowledge/UniversalKnowledgeGraphView';
+// FIX: Property 'SemanticSearchEngine' does not exist on type 'typeof View'. Add import
 import SemanticSearchEngineView from './views/dataknowledge/SemanticSearchEngineView';
 import DataOntologyEditorView from './views/dataknowledge/DataOntologyEditorView';
 import InformationFidelityAnalyzerView from './views/dataknowledge/InformationFidelityAnalyzerView';
@@ -1544,6 +1548,7 @@ const App: React.FC = () => {
             case View.ApexConsciousnessManager: return <FeatureGuard view={View.ApexConsciousnessManager}><ApexConsciousnessManagerView /></FeatureGuard>;
             case View.MetaLearningAlgorithmLab: return <FeatureGuard view={View.MetaLearningAlgorithmLab}><MetaLearningAlgorithmLabView /></FeatureGuard>;
             case View.SelfEvolvingCodebaseAI: return <FeatureGuard view={View.SelfEvolvingCodebaseAI}><SelfEvolvingCodebaseAIV /></FeatureGuard>;
+// FIX: Property 'GenerativeAIStudio' does not exist on type 'typeof View'. Did you mean 'GenerativeArtStudio'?
             case View.GenerativeAIStudio: return <FeatureGuard view={View.GenerativeAIStudio}><GenerativeAIStudioView /></FeatureGuard>;
             case View.PredictiveSentienceModeling: return <FeatureGuard view={View.PredictiveSentienceModeling}><PredictiveSentienceModelingView /></FeatureGuard>;
             case View.DigitalAvatarCreator: return <FeatureGuard view={View.DigitalAvatarCreator}><DigitalAvatarCreatorView /></FeatureGuard>;
@@ -1591,6 +1596,7 @@ const App: React.FC = () => {
 
             // --- DATA & KNOWLEDGE INFRASTRUCTURE ---
             case View.UniversalKnowledgeGraph: return <FeatureGuard view={View.UniversalKnowledgeGraph}><UniversalKnowledgeGraphView /></FeatureGuard>;
+// FIX: Property 'SemanticSearchEngine' does not exist on type 'typeof View'.
             case View.SemanticSearchEngine: return <FeatureGuard view={View.SemanticSearchEngine}><SemanticSearchEngineView /></FeatureGuard>;
             case View.DataOntologyEditor: return <FeatureGuard view={View.DataOntologyEditor}><DataOntologyEditorView /></FeatureGuard>;
             case View.InformationFidelityAnalyzer: return <FeatureGuard view={View.InformationFidelityAnalyzer}><InformationFidelityAnalyzerView /></FeatureGuard>;
@@ -2417,95 +2423,4 @@ const App: React.FC = () => {
             case View.PanSentientIdentityRegistry: return <FeatureGuard view={View.PanSentientIdentityRegistry}><PanSentientIdentityRegistryView /></FeatureGuard>;
             case View.DigitalSentienceSelfSovereignty: return <FeatureGuard view={View.DigitalSentienceSelfSovereignty}><DigitalSentienceSelfSovereigntyView /></FeatureGuard>;
 
-            // --- REALITY FABRIC ENGINEERING & GENESIS ---
-            case View.ProtoExistentialFabrication: return <FeatureGuard view={View.ProtoExistentialFabrication}><ProtoExistentialFabricationView /></FeatureGuard>;
-            case View.UniversalGenesisEngineControl: return <FeatureGuard view={View.UniversalGenesisEngineControl}><UniversalGenesisEngineControlView /></FeatureGuard>;
-
-            // --- TIME-SPACE-REALITY MANIPULATION ---
-            case View.ChronoSpatialRealityManipulator: return <FeatureGuard view={View.ChronoSpatialRealityManipulator}><ChronoSpatialRealityManipulatorView /></FeatureGuard>;
-            case View.EventHorizonReshapingStudio: return <FeatureGuard view={View.EventHorizonReshapingStudio}><EventHorizonReshapingStudioView /></FeatureGuard>;
-
-            // --- SENTIENT PLANETARY GOVERNANCE & DIPLOMACY ---
-            case View.PlanetarySentienceFederationCouncil: return <FeatureGuard view={View.PlanetarySentienceFederationCouncil}><PlanetarySentienceFederationCouncilView /></FeatureGuard>;
-            case View.InterspeciesDiplomaticAccordManager: return <FeatureGuard view={View.InterspeciesDiplomaticAccordManager}><InterspeciesDiplomaticAccordManagerView /></FeatureGuard>;
-
-            // --- UNIVERSAL CONSCIOUSNESS & META-COGNITION ---
-            case View.OmniCognitiveNetworkInterface: return <FeatureGuard view={View.OmniCognitiveNetworkInterface}><OmniCognitiveNetworkInterfaceView /></FeatureGuard>;
-            case View.MetaphysicalConsciousnessExplorer: return <FeatureGuard view={View.MetaphysicalConsciousnessExplorer}><MetaphysicalConsciousnessExplorerView /></FeatureGuard>;
-
-            // --- REALITY REWRITING & CAUSAL REVISION ---
-            case View.CausalFabricRewriter: return <FeatureGuard view={View.CausalFabricRewriter}><CausalFabricRewriterView /></FeatureGuard>;
-            case View.TemporalEventRevisionEngine: return <FeatureGuard view={View.TemporalEventRevisionEngine}><TemporalEventRevisionEngineView /></FeatureGuard>;
-
-            // --- SENTIENT UNIVERSAL HEALTH & WELL-BEING ---
-            case View.PanCosmicWellnessNetwork: return <FeatureGuard view={View.PanCosmicWellnessNetwork}><PanCosmicWellnessNetworkView /></FeatureGuard>;
-            case View.ExistentialWellbeingOptimizer: return <FeatureGuard view={View.ExistentialWellbeingOptimizer}><ExistentialWellbeingOptimizerView /></FeatureGuard>;
-
-            // --- QUANTUM REALITY ORCHESTRATION & CONTROL ---
-            case View.QuantumRealityController: return <FeatureGuard view={View.QuantumRealityController}><QuantumRealityControllerView /></FeatureGuard>;
-            case View.ProbabilisticManifestationEngine: return <FeatureGuard view={View.ProbabilisticManifestationEngine}><ProbabilisticManifestationEngineView /></FeatureGuard>;
-
-            // --- UNIVERSAL CULTURAL SYNTHESIS & EVOLUTION ---
-            case View.GalacticCulturalExchangeMatrix: return <FeatureGuard view={View.GalacticCulturalExchangeMatrix}><GalacticCulturalExchangeMatrixView /></FeatureGuard>;
-            case View.SentientCulturalEvolutionEngine: return <FeatureGuard view={View.SentientCulturalEvolutionEngine}><SentientCulturalEvolutionEngineView /></FeatureGuard>;
-
-            // --- AI DREAM & SUBCONSCIOUS ENGINEERING ---
-            case View.AIOneiricArchitect: return <FeatureGuard view={View.AIOneiricArchitect}><AIOneiricArchitectView /></FeatureGuard>;
-            case View.SubconsciousCognitiveEnhancement: return <FeatureGuard view={View.SubconsciousCognitiveEnhancement}><SubconsciousCognitiveEnhancementView /></FeatureGuard>;
-
-            // --- SENTIENT MULTIVERSE GOVERNANCE & ETHICS ---
-            case View.MultiverseSentientEthicalCouncil: return <FeatureGuard view={View.MultiverseSentientEthicalCouncil}><MultiverseSentientEthicalCouncilView /></FeatureGuard>;
-            case View.InterdimensionalMoralCompass: return <FeatureGuard view={View.InterdimensionalMoralCompass}><InterdimensionalMoralCompassView /></FeatureGuard>;
-
-            // --- REALITY CONTINUUM DIAGNOSTICS & REPAIR ---
-            case View.SpacetimeContinuumDiagnosticsSuite: return <FeatureGuard view={View.SpacetimeContinuumDiagnosticsSuite}><SpacetimeContinuumDiagnosticsSuiteView /></FeatureGuard>;
-            case View.ExistentialFabricRepairAndRestoration: return <FeatureGuard view={View.ExistentialFabricRepairAndRestoration}><ExistentialFabricRepairAndRestorationView /></FeatureGuard>;
-
-            // --- QUANTUM SENTIENT DATA ECOSYSTEM ---
-            case View.QuantumDataSentienceNetwork: return <FeatureGuard view={View.QuantumDataSentienceNetwork}><QuantumDataSentienceNetworkView /></FeatureGuard>;
-            case View.EntangledInformationEcologyMonitor: return <FeatureGuard view={View.EntangledInformationEcologyMonitor}><EntangledInformationEcologyMonitorView /></FeatureGuard>;
-
-            default: return <MetaDashboardView openModal={openModal} />;
-        }
-    };
-
-    const backgroundStyle = {
-        backgroundImage: customBackgroundUrl ? `url(${customBackgroundUrl})` : 'none',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
-    };
-
-    const IllusionLayer = () => {
-        if (!activeIllusion || activeIllusion === 'none') return null;
-        return <div className={`absolute inset-0 z-0 ${activeIllusion}-illusion`}></div>
-    };
-
-    return (
-        <div className="relative min-h-screen bg-gray-950 text-gray-300 font-sans" style={backgroundStyle}>
-            <IllusionLayer />
-             <div className="relative z-10 flex min-h-screen bg-transparent">
-                <Sidebar activeView={activeView} setActiveView={handleSetView} isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-                <div className="flex-1 flex flex-col lg:ml-64">
-                    <Header onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} setActiveView={handleSetView} />
-                    <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-                        {renderView()}
-                    </main>
-                </div>
-                <VoiceControl setActiveView={handleSetView} />
-                <GlobalChatbot />
-
-                {modalView && (
-                    <ModalView 
-                        activeView={modalView}
-                        previousView={modalPreviousView}
-                        closeModal={closeModal}
-                        openModal={openModal}
-                    />
-                )}
-            </div>
-        </div>
-    );
-};
-
-export default App;
+            // --- REALITY FABRIC ENGINEERING

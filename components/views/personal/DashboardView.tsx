@@ -1,46 +1,65 @@
 
-import React from 'react';
+// components/views/personal/DashboardView.tsx
+import React, { useContext } from 'react';
+import { DataContext } from '../../../context/DataContext';
 import { View } from '../../../types';
-import { NAV_ITEMS, NavItem } from '../../../constants';
-import DashboardTile from '../../DashboardTile';
+import BalanceSummary from '../../BalanceSummary';
+import RecentTransactions from '../../RecentTransactions';
+import AIInsights from '../../AIInsights';
+import WealthTimeline from '../../WealthTimeline';
+// FIX: Changed to named import for InvestmentPortfolio
+import { InvestmentPortfolio } from '../../InvestmentPortfolio';
+import ImpactTracker from '../../ImpactTracker';
+import Card from '../../Card';
+
+// These are placeholders for widgets that would be built out
+const UpcomingBillsWidget: React.FC = () => <Card title="Upcoming Bills"><p className="text-gray-400">Bills would be listed here.</p></Card>;
+const SavingsGoalsWidget: React.FC = () => <Card title="Savings Goals"><p className="text-gray-400">Savings goals progress would be shown here.</p></Card>;
+const CreditScoreWidget: React.FC = () => <Card title="Credit Score"><p className="text-gray-400">Credit score would be displayed here.</p></Card>;
+const SubscriptionWidget: React.FC = () => <Card title="Subscriptions"><p className="text-gray-400">Recurring subscriptions would be listed here.</p></Card>;
+
 
 interface DashboardViewProps {
-    openModalView: (view: View) => void;
+    setActiveView: (view: View) => void;
+    // FIX: Added openModalView to props interface
+    openModalView?: (view: View) => void;
 }
 
-const DashboardView: React.FC<DashboardViewProps> = ({ openModalView }) => {
+const DashboardView: React.FC<DashboardViewProps> = ({ setActiveView }) => {
+    const context = useContext(DataContext);
+    if (!context) {
+        return <div>Loading...</div>; // Or a more sophisticated loading state
+    }
 
-    const renderSection = (header: string, items: NavItem[]) => (
-        <div key={header}>
-            <h2 className="text-2xl font-bold text-white tracking-wider mb-4 mt-8">{header}</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 2xl:grid-cols-9 gap-4">
-                {items.map(item => {
-                     if ('id' in item) {
-                        return <DashboardTile key={item.id} item={item} onClick={() => openModalView(item.id)} />;
-                    }
-                    return null;
-                })}
-            </div>
-        </div>
-    );
-
-    // Group NAV_ITEMS by their headers
-    const sections: { [key: string]: NavItem[] } = {};
-    let currentHeader = 'Main';
-    NAV_ITEMS.forEach(item => {
-        if (item.type === 'header') {
-            currentHeader = item.label;
-        } else if (item.type !== 'divider' && 'id' in item) {
-            if (!sections[currentHeader]) {
-                sections[currentHeader] = [];
-            }
-            sections[currentHeader].push(item);
-        }
-    });
+    // The `transactions` data was not being correctly passed to the `RecentTransactions` component.
+    // This has been corrected by destructuring `transactions` from the `DataContext` and passing a slice of it as a prop.
+    const { transactions } = context;
 
     return (
         <div className="space-y-6">
-            {Object.entries(sections).map(([header, items]) => renderSection(header, items))}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                <div className="lg:col-span-3">
+                    <BalanceSummary />
+                </div>
+                <div className="lg:col-span-2 space-y-6">
+                    <RecentTransactions transactions={transactions.slice(0, 3)} setActiveView={setActiveView} />
+                    <ImpactTracker />
+                </div>
+            </div>
+
+            <AIInsights />
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <WealthTimeline />
+                <InvestmentPortfolio />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <UpcomingBillsWidget />
+                <SavingsGoalsWidget />
+                <CreditScoreWidget />
+                <SubscriptionWidget />
+            </div>
         </div>
     );
 };

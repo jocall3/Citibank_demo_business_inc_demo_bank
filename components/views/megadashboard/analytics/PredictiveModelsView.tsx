@@ -3,7 +3,7 @@ import Card from '../../../Card';
 import { DataContext } from '../../../../context/DataContext';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { MLModel } from '../../../../types';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI } from "@google/genai";
 
 
 const PredictiveModelsView: React.FC = () => {

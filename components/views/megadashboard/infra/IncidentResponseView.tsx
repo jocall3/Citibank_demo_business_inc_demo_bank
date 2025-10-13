@@ -38,8 +38,7 @@ const IncidentResponseView: React.FC = () => {
             <Card title="Incident Queue">
                 <table className="w-full text-sm">
                     <thead className="text-xs text-gray-300 uppercase bg-gray-900/30"><tr><th>Title</th><th>Severity</th><th>Status</th><th>Actions</th></tr></thead>
-                    <tbody>{incidents.map(inc => <tr key={inc.id}>
-                        <td className="px-6 py-4 text-white">{inc.title}</td><td>{inc.severity}</td><td>{inc.status}</td>
+                    <tbody>{incidents.map(inc => <tr key={inc.id}><td className="px-6 py-4 text-white">{inc.title}</td><td>{inc.severity}</td><td>{inc.status}</td>
                         <td><button onClick={() => handleGenerate(inc)} className="text-xs text-cyan-400">AI Postmortem</button></td>
                     </tr>)}</tbody>
                 </table>

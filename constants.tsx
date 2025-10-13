@@ -1,3 +1,4 @@
+
 // @/constants.tsx
 // This file serves as the central repository for application-wide constants.
 // By consolidating these values, we ensure consistency, improve maintainability,
@@ -12,7 +13,7 @@ import { CONSTITUTIONAL_ARTICLES } from './data/constitutionalArticles';
 // ================================================================================================
 // TYPE DEFINITIONS FOR NAVIGATION
 // ================================================================================================
-// FIX: Added `type?: never` to NavLink to fix type inference issues in Sidebar.tsx.
+// Added `type?: never` to NavLink to fix type inference issues in Sidebar.tsx.
 // This ensures that the 'type' property can be safely accessed on any NavItem.
 type NavLink = { id: View; label: string; icon: React.ReactElement; type?: never; };
 type NavHeader = { type: 'header'; label: string; id?: never; icon?: never };
@@ -103,76 +104,76 @@ const ApiKeysIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.623 5.873M15 7A6 6 0 002.377 8.373M15 7a2 2 0 00-2-2H9a2 2 0 00-2 2m0 0v11a2 2 0 002 2h6a2 2 0 002-2V9M9 7h6" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
 );
 const OpenBankingIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
-);
-const RewardsHubIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4H5z" /></svg>
-);
-const CreditHealthIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72" /></svg>
 );
 const SettingsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066 2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
 );
-const TheVisionIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+const RewardsHubIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4m13 4l-1.876.938A9.005 9.005 0 0112 15c-2.485 0-4.735-.99-6.364-2.636S3 7.485 3 5" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l1.876-.938A9.005 9.005 0 0012 5c-2.485 0-4.735.99-6.364 2.636S3 12.515 3 15" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21a9 9 0 100-18 9 9 0 000 18z" /></svg>
+);
+const CreditHealthIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 012-2h2a2 2 0 012 2v6m-6 0h6M5 19h14a2 2 0 002-2v-2a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H5a2 2 0 00-2 2v2" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5h4a2 2 0 012 2v2" /></svg>
+);
+const PortfolioExplorerIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+);
+const GenAILabIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.28a2 2 0 00-1.82.55l-1.738 1.738a2 2 0 00.55 3.402l1.968-.393a6 6 0 003.86-.517l.318-.158a6 6 0 013.86-.517l2.387.477a2 2 0 001.022.547l1.968.393a2 2 0 002.3-2.3l-1.738-1.738z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8.25V4.5m0 3.75l-1.125-1.125M12 8.25L13.125 7.125" /></svg>
+);
+const VisionIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
 );
-const PlatformIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+const CharterIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12H9m6 4H9m-2-4h.01M13 8h.01" /></svg>
 );
-const DoctrineIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.002 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.002 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>
+const ReserveIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h8a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.344 16.656l1.414-1.414m8.486 0l-1.414-1.414M12 21a9 9 0 100-18 9 9 0 000 18z" /></svg>
 );
-
-
-// ================================================================================================
-// INTEGRATION ICON COMPONENTS
-// ================================================================================================
-// FIX: Moved from data/integrationData.ts to allow JSX in a .tsx file and exported for use.
-export const StripeIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M28.802 6.333H14.265c-1.42 0-2.613.95-2.921 2.301l-4.111 18.06a2.98 2.98 0 002.92 3.642h14.537c1.42 0 2.613-.95 2.921-2.301l4.111-18.06a2.98 2.98 0 00-2.92-3.642z" fill="#635BFF"></path><path d="M28.665 10.463c-.428 0-.79.308-.887.72l-1.129 4.957a.91.91 0 01-.887.72h-5.263a.81.81 0 00-.79.615l-.261 1.143a.81.81 0 00.79.998h5.255a.91.91 0 01.887.72l1.129 4.957c.097.412.46.72.887.72.428 0 .79-.308.887-.72l4.11-18.06a.81.81 0 00-.79-.998h-3.41z" fill="#fff"></path></svg>);
-export const PlaidIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z" fill="#000"/><path d="M12 5a7 7 0 100 14 7 7 0 000-14zm0 12a5 5 0 110-10 5 5 0 010 10z" fill="#000"/><path d="M12 8a4 4 0 100 8 4 4 0 000-8z" fill="#000"/></svg>);
-export const SlackIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (<svg viewBox="0 0 122.8 122.8" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M25.8 73.4c0 6.3-5.1 11.4-11.4 11.4S3 79.7 3 73.4s5.1-11.4 11.4-11.4h11.4v11.4z" fill="#36c5f0"></path><path d="M37.2 73.4c6.3 0 11.4-5.1 11.4-11.4S43.5 50.6 37.2 50.6s-11.4 5.1-11.4 11.4v11.4h11.4z" fill="#2eb67d"></path><path d="M48.6 25.8c0-6.3 5.1-11.4 11.4-11.4s11.4 5.1 11.4 11.4v11.4H48.6V25.8z" fill="#ecb22e"></path><path d="M48.6 37.2c-6.3 0-11.4 5.1-11.4 11.4s5.1 11.4 11.4 11.4 11.4-5.1 11.4-11.4H48.6V37.2z" fill="#e01e5a"></path><path d="M97 49.4c0-6.3 5.1-11.4 11.4-11.4 6.3 0 11.4 5.1 11.4 11.4s-5.1 11.4-11.4 11.4H97V49.4z" fill="#e01e5a"></path><path d="M85.6 49.4c-6.3 0-11.4 5.1-11.4 11.4s5.1 11.4 11.4 11.4 11.4-5.1 11.4-11.4V49.4H85.6z" fill="#ecb22e"></path><path d="M74.2 97c0 6.3-5.1 11.4-11.4 11.4-6.3 0-11.4-5.1-11.4-11.4V85.6h22.8V97z" fill="#2eb67d"></path><path d="M74.2 85.6c6.3 0 11.4-5.1 11.4-11.4s-5.1-11.4-11.4-11.4-11.4 5.1-11.4 11.4h11.4v11.4z" fill="#36c5f0"></path></svg>);
-export const SalesforceIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M11.9 2.1c-5.5 0-9.8 4.4-9.8 9.8s4.4 9.8 9.8 9.8 9.8-4.4 9.8-9.8-4.3-9.8-9.8-9.8zm3.2 13.3c-.4.3-1.1.2-1.7-.1-.5-.2-1.1-.6-1.5-.9-.8-.6-1.6-1.2-2.3-1.4-.8-.2-1.6.1-2.1.7-.5.6-.6 1.4-.1 2 .5.6 1.4.7 2 .1.4-.3 1.1-.2 1.7.1.5.2 1.1.6 1.5.9.8.6 1.6 1.2 2.3 1.4.8.2 1.6-.1 2.1-.7.5-.6.6-1.4.1-2-.4-.6-1.3-.7-1.9-.1z" fill="#009DDF"/></svg>);
-export const PagerDutyIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M20 20a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2h12a2 2 0 012 2v16zM9.48 7.3a.5.5 0 00-.48.5v8.4a.5.5 0 00.48.5h5.04a.5.5 0 00.48-.5V7.8a.5.5 0 00-.48-.5H9.48zm.96 1.2h3.12v1.2H10.44V8.5zm0 2.4h3.12v1.2H10.44v-1.2zm0 2.4h3.12v1.2H10.44v-1.2z" fill="#06AC38"/></svg>);
-export const JiraIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M11.29 21.71a1.14 1.14 0 01-1.14-1.14V3.43a1.14 1.14 0 012.28 0v17.14a1.14 1.14 0 01-1.14 1.14z" fill="#2684FF"/><path d="M11.29 21.71a1.14 1.14 0 01-1.14-1.14V3.43a1.14 1.14 0 112.28 0v17.14a1.14 1.14 0 01-1.14 1.14z" transform="rotate(60 11.29 12.57)" fill="#2684FF"/><path d="M11.29 21.71a1.14 1.14 0 01-1.14-1.14V3.43a1.14 1.14 0 012.28 0v17.14a1.14 1.14 0 01-1.14 1.14z" transform="rotate(120 11.29 12.57)" fill="#2684FF"/></svg>);
+const AssemblyIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h6m-6 4h6m-6 4h6" /></svg>
+);
+const ConnectIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+);
+// --- Integration Icons ---
+export const StripeIcon: React.FC = () => <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"><path d="M46 16H2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h44c1.1 0 2-.9 2-2V18c0-1.1-.9-2-2-2z" fill="#6772e5"></path></svg>;
+export const PlaidIcon: React.FC = () => <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"><path d="M46 16H2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h44c1.1 0 2-.9 2-2V18c0-1.1-.9-2-2-2z" fill="#000"></path><path d="M24 24c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" fill="#fff"></path></svg>;
+export const SlackIcon: React.FC = () => <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"><path fill="#e01e5a" d="M12 18a6 6 0 100-12 6 6 0 000 12z"></path><path fill="#e01e5a" d="M12 20h-2v12h2a6 6 0 000-12z"></path><path fill="#36c5f0" d="M18 30a6 6 0 1012 0 6 6 0 00-12 0z"></path><path fill="#36c5f0" d="M16 30v2H4v-2a6 6 0 0012 0z"></path><path fill="#2eb67d" d="M30 12a6 6 0 100 12 6 6 0 000-12z"></path><path fill="#2eb67d" d="M30 10V8H18v2a6 6 0 0012 0z"></path><path fill="#ecb22e" d="M36 18a6 6 0 10-12 0 6 6 0 0012 0z"></path><path fill="#ecb22e" d="M38 18h2V6h-2a6 6 0 000 12z"></path></svg>;
+export const SalesforceIcon: React.FC = () => <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"><path fill="#00a1e0" d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm-1.72 26.69c-2.02 1.4-4.52 2.1-7.1 2.1-4.7 0-8.54-3.84-8.54-8.54s3.84-8.54 8.54-8.54c2.58 0 5.08.7 7.1 2.1l-.98 1.63c-1.74-1.18-3.9-1.83-6.12-1.83-3.69 0-6.7 3-6.7 6.7s3.01 6.7 6.7 6.7c2.22 0 4.38-.65 6.12-1.83l.98 1.63z"></path></svg>;
+export const PagerDutyIcon: React.FC = () => <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"><path fill="#06AC38" d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm-1.5 25h-5l7.5-10h-5l7.5-10h5l-7.5 10h5l-7.5 10z"></path></svg>;
+export const JiraIcon: React.FC = () => <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"><path fill="#0052CC" d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm-4.49 25.51L12 22.02l7.51-7.51L27.02 12l-7.51 7.51L27.02 27.02l-7.51 7.51z"></path></svg>;
 
 // ================================================================================================
 // NAVIGATION ITEMS
 // ================================================================================================
-/**
- * @description The single source of truth for all primary navigation items.
- * This array is used by the Sidebar component to dynamically generate the navigation menu.
- * Adding a new item here will automatically add it to the UI.
- * Special types 'divider' and 'header' are used for visual separation.
- */
+// This array is the single source of truth for the sidebar navigation.
+// It defines the structure, labels, icons, and corresponding views for each nav item.
+// ------------------------------------------------------------------------------------------------
 export const NAV_ITEMS: NavItem[] = [
-    // --- Personal Finance Suite ---
+    { type: 'header', label: 'Personal Finance' },
     { id: View.Dashboard, label: 'Dashboard', icon: <DashboardIcon /> },
-    { id: View.TheNexus, label: 'The Nexus', icon: <NexusIcon /> },
-    { type: 'header', label: 'Personal' },
     { id: View.Transactions, label: 'Transactions', icon: <TransactionsIcon /> },
     { id: View.SendMoney, label: 'Send Money', icon: <SendMoneyIcon /> },
     { id: View.Budgets, label: 'Budgets', icon: <BudgetsIcon /> },
     { id: View.Investments, label: 'Investments', icon: <InvestmentsIcon /> },
+    { id: View.PortfolioExplorer, label: 'Portfolio Explorer', icon: <PortfolioExplorerIcon /> },
+    { id: View.Crypto, label: 'Crypto & Web3', icon: <CryptoIcon /> },
     { id: View.FinancialGoals, label: 'Financial Goals', icon: <FinancialGoalsIcon /> },
+    { id: View.Marketplace, label: 'Marketplace', icon: <MarketplaceIcon /> },
+    { id: View.Personalization, label: 'Personalization', icon: <PersonalizationIcon /> },
+    { id: View.CardCustomization, label: 'Card Customization', icon: <CardCustomizationIcon /> },
     { id: View.RewardsHub, label: 'Rewards Hub', icon: <RewardsHubIcon /> },
     { id: View.CreditHealth, label: 'Credit Health', icon: <CreditHealthIcon /> },
-    
-    // --- AI & Platform Suite ---
-    { type: 'header', label: 'AI & Advanced Features' },
+    { type: 'divider' },
+    { type: 'header', label: 'AI & The Platform' },
     { id: View.AIAdvisor, label: 'AI Advisor', icon: <AIAdvisorIcon /> },
-// FIX: Add GenAILab to the navigation items so it can be accessed from the UI.
-    { id: View.GenAILab, label: 'GenAI Lab', icon: <AIAdvisorIcon /> },
+    { id: View.GenAILab, label: 'GenAI Lab', icon: <GenAILabIcon /> },
     { id: View.QuantumWeaver, label: 'Quantum Weaver', icon: <QuantumWeaverIcon /> },
     { id: View.QuantumOracle, label: 'Quantum Oracle', icon: <QuantumOracleIcon /> },
     { id: View.AIAdStudio, label: 'AI Ad Studio', icon: <AIAdStudioIcon /> },
-    { id: View.Crypto, label: 'Crypto & Web3', icon: <CryptoIcon /> },
-    { id: View.Marketplace, label: 'Marketplace', icon: <MarketplaceIcon /> },
-    { id: View.Personalization, label: 'Personalization', icon: <PersonalizationIcon /> },
-    { id: View.CardCustomization, label: 'Customize Card', icon: <CardCustomizationIcon /> },
-
-    // --- Corporate Finance Suite ---
-    { type: 'header', label: 'Corporate' },
+    { type: 'divider' },
+    { type: 'header', label: 'Corporate Finance' },
     { id: View.CorporateDashboard, label: 'Corp Dashboard', icon: <CorpDashboardIcon /> },
     { id: View.PaymentOrders, label: 'Payment Orders', icon: <PaymentOrdersIcon /> },
     { id: View.Payroll, label: 'Payroll', icon: <PayrollIcon /> },
@@ -180,167 +181,36 @@ export const NAV_ITEMS: NavItem[] = [
     { id: View.Invoices, label: 'Invoices', icon: <InvoicesIcon /> },
     { id: View.Compliance, label: 'Compliance', icon: <ComplianceIcon /> },
     { id: View.AnomalyDetection, label: 'Anomaly Detection', icon: <AnomalyDetectionIcon /> },
-    
-    // --- Constitutional Modules ---
     { type: 'divider' },
-    { type: 'header', label: 'Constitutional Modules' },
-    ...CONSTITUTIONAL_ARTICLES.map(article => ({
-        id: View[`Article${article.id}` as keyof typeof View],
-        label: `Article ${article.romanNumeral}`,
-        icon: <DoctrineIcon />,
-    })),
-    
-    // --- Demo Bank Platform Suite ---
-    { type: 'divider' },
-    { type: 'header', label: 'Demo Bank Platform' },
-    { id: View.DemoBankSocial, label: 'Social', icon: <PlatformIcon /> },
-    { id: View.DemoBankERP, label: 'ERP', icon: <PlatformIcon /> },
-    { id: View.DemoBankCRM, label: 'CRM', icon: <PlatformIcon /> },
-    { id: View.DemoBankAPIGateway, label: 'API Gateway', icon: <PlatformIcon /> },
-    { id: View.DemoBankGraphExplorer, label: 'Graph Explorer', icon: <PlatformIcon /> },
-    { id: View.DemoBankDBQL, label: 'DBQL', icon: <PlatformIcon /> },
-    { id: View.DemoBankCloud, label: 'Cloud', icon: <PlatformIcon /> },
-    { id: View.DemoBankIdentity, label: 'Identity', icon: <PlatformIcon /> },
-    { id: View.DemoBankStorage, label: 'Storage', icon: <PlatformIcon /> },
-    { id: View.DemoBankCompute, label: 'Compute', icon: <PlatformIcon /> },
-    { id: View.DemoBankAIPlatform, label: 'AI Platform', icon: <PlatformIcon /> },
-    { id: View.DemoBankMachineLearning, label: 'Machine Learning', icon: <PlatformIcon /> },
-    { id: View.DemoBankDevOps, label: 'DevOps', icon: <PlatformIcon /> },
-    { id: View.DemoBankSecurityCenter, label: 'Security Center', icon: <PlatformIcon /> },
-    { id: View.DemoBankComplianceHub, label: 'Compliance Hub', icon: <PlatformIcon /> },
-    { id: View.DemoBankAppMarketplace, label: 'App Marketplace', icon: <PlatformIcon /> },
-    { id: View.DemoBankConnect, label: 'Connect', icon: <PlatformIcon /> },
-    { id: View.DemoBankEvents, label: 'Events', icon: <PlatformIcon /> },
-    { id: View.DemoBankLogicApps, label: 'Logic Apps', icon: <PlatformIcon /> },
-    { id: View.DemoBankFunctions, label: 'Functions', icon: <PlatformIcon /> },
-    { id: View.DemoBankDataFactory, label: 'Data Factory', icon: <PlatformIcon /> },
-    { id: View.DemoBankAnalytics, label: 'Analytics', icon: <PlatformIcon /> },
-    { id: View.DemoBankBI, label: 'BI', icon: <PlatformIcon /> },
-    { id: View.DemoBankIoTHub, label: 'IoT Hub', icon: <PlatformIcon /> },
-    { id: View.DemoBankMaps, label: 'Maps', icon: <PlatformIcon /> },
-    { id: View.DemoBankCommunications, label: 'Communications', icon: <PlatformIcon /> },
-    { id: View.DemoBankCommerce, label: 'Commerce', icon: <PlatformIcon /> },
-    { id: View.DemoBankTeams, label: 'Teams', icon: <PlatformIcon /> },
-    { id: View.DemoBankCMS, label: 'CMS', icon: <PlatformIcon /> },
-    { id: View.DemoBankLMS, label: 'LMS', icon: <PlatformIcon /> },
-    { id: View.DemoBankHRIS, label: 'HRIS', icon: <PlatformIcon /> },
-    { id: View.DemoBankProjects, label: 'Projects', icon: <PlatformIcon /> },
-    { id: View.DemoBankLegalSuite, label: 'Legal Suite', icon: <PlatformIcon /> },
-    { id: View.DemoBankSupplyChain, label: 'Supply Chain', icon: <PlatformIcon /> },
-    { id: View.DemoBankPropTech, label: 'PropTech', icon: <PlatformIcon /> },
-    { id: View.DemoBankGamingServices, label: 'Gaming Services', icon: <PlatformIcon /> },
-    { id: View.DemoBankBookings, label: 'Bookings', icon: <PlatformIcon /> },
-    { id: View.DemoBankCDP, label: 'CDP', icon: <PlatformIcon /> },
-    { id: View.DemoBankQuantumServices, label: 'Quantum Services', icon: <PlatformIcon /> },
-    { id: View.DemoBankBlockchain, label: 'Blockchain', icon: <PlatformIcon /> },
-    { id: View.DemoBankGIS, label: 'GIS Platform', icon: <PlatformIcon /> },
-    { id: View.DemoBankRobotics, label: 'Robotics', icon: <PlatformIcon /> },
-    { id: View.DemoBankSimulations, label: 'Simulations', icon: <PlatformIcon /> },
-    { id: View.DemoBankVoiceServices, label: 'Voice Services', icon: <PlatformIcon /> },
-    { id: View.DemoBankSearchSuite, label: 'Search Suite', icon: <PlatformIcon /> },
-    { id: View.DemoBankDigitalTwin, label: 'Digital Twin', icon: <PlatformIcon /> },
-    { id: View.DemoBankWorkflowEngine, label: 'Workflow Engine', icon: <PlatformIcon /> },
-    { id: View.DemoBankObservabilityPlatform, label: 'Observability', icon: <PlatformIcon /> },
-    { id: View.DemoBankFeatureManagement, label: 'Feature Management', icon: <PlatformIcon /> },
-    { id: View.DemoBankExperimentationPlatform, label: 'Experimentation', icon: <PlatformIcon /> },
-    { id: View.DemoBankLocalizationPlatform, label: 'Localization', icon: <PlatformIcon /> },
-    { id: View.DemoBankFleetManagement, label: 'Fleet Management', icon: <PlatformIcon /> },
-    { id: View.DemoBankKnowledgeBase, label: 'Knowledge Base', icon: <PlatformIcon /> },
-    { id: View.DemoBankMediaServices, label: 'Media Services', icon: <PlatformIcon /> },
-    { id: View.DemoBankEventGrid, label: 'Event Grid', icon: <PlatformIcon /> },
-    { id: View.DemoBankApiManagement, label: 'API Management', icon: <PlatformIcon /> },
-
-
-    // --- Mega Dashboard Platforms ---
-    { type: 'divider' },
-    { type: 'header', label: 'Security & Identity' },
-    { id: View.SecurityAccessControls, label: 'Access Controls', icon: <PlatformIcon /> },
-    { id: View.SecurityRoleManagement, label: 'Role Management', icon: <PlatformIcon /> },
-    { id: View.SecurityAuditLogs, label: 'Audit Logs', icon: <PlatformIcon /> },
-    { id: View.SecurityFraudDetection, label: 'Fraud Detection', icon: <PlatformIcon /> },
-    { id: View.SecurityThreatIntelligence, label: 'Threat Intelligence', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Finance & Banking' },
-    { id: View.FinanceCardManagement, label: 'Card Management', icon: <PlatformIcon /> },
-    { id: View.FinanceLoanApplications, label: 'Loan Applications', icon: <PlatformIcon /> },
-    { id: View.FinanceMortgages, label: 'Mortgages', icon: <PlatformIcon /> },
-    { id: View.FinanceInsuranceHub, label: 'Insurance Hub', icon: <PlatformIcon /> },
-    { id: View.FinanceTaxCenter, label: 'Tax Center', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Advanced Analytics' },
-    { id: View.AnalyticsPredictiveModels, label: 'Predictive Models', icon: <PlatformIcon /> },
-    { id: View.AnalyticsRiskScoring, label: 'Risk Scoring', icon: <PlatformIcon /> },
-    { id: View.AnalyticsSentimentAnalysis, label: 'Sentiment Analysis', icon: <PlatformIcon /> },
-    { id: View.AnalyticsDataLakes, label: 'Data Lakes', icon: <PlatformIcon /> },
-    { id: View.AnalyticsDataCatalog, label: 'Data Catalog', icon: <PlatformIcon /> },
-    { type: 'header', label: 'User & Client Tools' },
-    { id: View.UserClientOnboarding, label: 'Client Onboarding', icon: <PlatformIcon /> },
-    { id: View.UserClientKycAml, label: 'KYC/AML', icon: <PlatformIcon /> },
-    { id: View.UserClientUserInsights, label: 'User Insights', icon: <PlatformIcon /> },
-    { id: View.UserClientFeedbackHub, label: 'Feedback Hub', icon: <PlatformIcon /> },
-    { id: View.UserClientSupportDesk, label: 'Support Desk', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Developer & Integration' },
-    { id: View.DeveloperSandbox, label: 'Sandbox', icon: <PlatformIcon /> },
-    { id: View.DeveloperApiKeys, label: 'API Keys', icon: <ApiKeysIcon /> },
-    { id: View.DeveloperSdkDownloads, label: 'SDK Downloads', icon: <PlatformIcon /> },
-    { id: View.DeveloperWebhooks, label: 'Webhooks', icon: <PlatformIcon /> },
-    { id: View.DeveloperCliTools, label: 'CLI Tools', icon: <PlatformIcon /> },
-    { id: View.DeveloperExtensions, label: 'Extensions', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Ecosystem & Connectivity' },
-    { id: View.EcosystemPartnerHub, label: 'Partner Hub', icon: <PlatformIcon /> },
-    { id: View.EcosystemAffiliates, label: 'Affiliates', icon: <PlatformIcon /> },
-    { id: View.EcosystemIntegrationsMarketplace, label: 'Integrations', icon: <PlatformIcon /> },
-    { id: View.EcosystemCrossBorderPayments, label: 'Cross-Border', icon: <PlatformIcon /> },
-    { id: View.EcosystemMultiCurrency, label: 'Multi-Currency', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Digital Assets & Web3' },
-    { id: View.DigitalAssetsNftVault, label: 'NFT Vault', icon: <PlatformIcon /> },
-    { id: View.DigitalAssetsTokenIssuance, label: 'Token Issuance', icon: <PlatformIcon /> },
-    { id: View.DigitalAssetsSmartContracts, label: 'Smart Contracts', icon: <PlatformIcon /> },
-    { id: View.DigitalAssetsDaoGovernance, label: 'DAO Governance', icon: <PlatformIcon /> },
-    { id: View.DigitalAssetsOnChainAnalytics, label: 'On-Chain Analytics', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Business & Growth' },
-    { id: View.BusinessSalesPipeline, label: 'Sales Pipeline', icon: <PlatformIcon /> },
-    { id: View.BusinessMarketingAutomation, label: 'Marketing Automation', icon: <PlatformIcon /> },
-    { id: View.BusinessGrowthInsights, label: 'Growth Insights', icon: <PlatformIcon /> },
-    { id: View.BusinessCompetitiveIntelligence, label: 'Comp. Intelligence', icon: <PlatformIcon /> },
-    { id: View.BusinessBenchmarking, label: 'Benchmarking', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Regulation & Legal' },
-    { id: View.RegulationLicensing, label: 'Licensing', icon: <PlatformIcon /> },
-    { id: View.RegulationDisclosures, label: 'Disclosures', icon: <PlatformIcon /> },
-    { id: View.RegulationLegalDocs, label: 'Legal Docs', icon: <PlatformIcon /> },
-    { id: View.RegulationRegulatorySandbox, label: 'Regulatory Sandbox', icon: <PlatformIcon /> },
-    { id: View.RegulationConsentManagement, label: 'Consent Management', icon: <PlatformIcon /> },
-    { type: 'header', label: 'Infra & Ops' },
-    { id: View.InfraContainerRegistry, label: 'Container Registry', icon: <PlatformIcon /> },
-    { id: View.InfraApiThrottling, label: 'API Throttling', icon: <PlatformIcon /> },
-    { id: View.InfraObservability, label: 'Observability', icon: <PlatformIcon /> },
-    { id: View.InfraIncidentResponse, label: 'Incident Response', icon: <PlatformIcon /> },
-    { id: View.InfraBackupRecovery, label: 'Backup & Recovery', icon: <PlatformIcon /> },
-
-    // --- System & Settings ---
-    { type: 'divider' },
+    { type: 'header', label: 'System & Constitution' },
+    { id: View.TheNexus, label: 'The Nexus', icon: <NexusIcon /> },
+    { id: View.TheCharter, label: 'The Charter', icon: <CharterIcon /> },
+    { id: View.FractionalReserve, label: 'Fractional Reserve', icon: <ReserveIcon /> },
+    { id: View.FinancialInstrumentForge, label: 'The Assembly', icon: <AssemblyIcon /> },
+    { id: View.TheWinningVision, label: 'The Vision', icon: <VisionIcon /> },
+    // FIX: Corrected View.Connect to View.DemoBankConnect
+    { id: View.DemoBankConnect, label: 'Demo Bank Connect', icon: <ConnectIcon /> },
+    { id: View.APIStatus, label: 'API Status', icon: <APIStatusIcon /> },
     { id: View.Security, label: 'Security', icon: <SecurityIcon /> },
     { id: View.OpenBanking, label: 'Open Banking', icon: <OpenBankingIcon /> },
-    { id: View.APIStatus, label: 'API Status', icon: <APIStatusIcon /> },
-    { id: View.TheWinningVision, label: 'The Winning Vision', icon: <TheVisionIcon /> },
+    { id: View.DeveloperApiKeys, label: 'API Keys', icon: <ApiKeysIcon /> },
     { id: View.Settings, label: 'Settings', icon: <SettingsIcon /> },
-
-    // --- Blueprints ---
-    { type: 'divider' },
-    { type: 'header', label: 'Blueprints' },
-    { id: View.CrisisAIManager, label: 'Crisis AI Manager', icon: <PlatformIcon /> },
-    { id: View.CognitiveLoadBalancer, label: 'Cognitive Load Balancer', icon: <PlatformIcon /> },
-    { id: View.HolographicMeetingScribe, label: 'Holographic Scribe', icon: <PlatformIcon /> },
-    { id: View.QuantumProofEncryptor, label: 'Quantum Encryptor', icon: <PlatformIcon /> },
-    { id: View.EtherealMarketplace, label: 'Ethereal Marketplace', icon: <PlatformIcon /> },
-    { id: View.AdaptiveUITailor, label: 'Adaptive UI Tailor', icon: <PlatformIcon /> },
-    { id: View.UrbanSymphonyPlanner, label: 'Urban Symphony Planner', icon: <PlatformIcon /> },
-    { id: View.PersonalHistorianAI, label: 'Personal Historian AI', icon: <PlatformIcon /> },
-    { id: View.DebateAdversary, label: 'Debate Adversary', icon: <PlatformIcon /> },
-    { id: View.CulturalAssimilationAdvisor, label: 'Cultural Advisor', icon: <PlatformIcon /> },
-    { id: View.DynamicSoundscapeGenerator, label: 'Soundscape Generator', icon: <PlatformIcon /> },
-    { id: View.EmergentStrategyWargamer, label: 'Strategy Wargamer', icon: <PlatformIcon /> },
-    { id: View.EthicalGovernor, label: 'Ethical Governor', icon: <PlatformIcon /> },
-    { id: View.QuantumEntanglementDebugger, label: 'Quantum Debugger', icon: <PlatformIcon /> },
-    { id: View.LinguisticFossilFinder, label: 'Linguistic Fossil Finder', icon: <PlatformIcon /> },
-    { id: View.ChaosTheorist, label: 'Chaos Theorist', icon: <PlatformIcon /> },
-    { id: View.SelfRewritingCodebase, label: 'Self-Rewriting Codebase', icon: <PlatformIcon /> },
 ];
+
+// Dynamically generate navigation for constitutional articles
+CONSTITUTIONAL_ARTICLES.forEach(article => {
+    // This is a placeholder icon for articles.
+    const ArticleIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+    );
+
+    // To prevent cluttering the main nav, you might want to group these
+    // or only show them in a specific context. For now, we add them to NAV_ITEMS.
+    // NAV_ITEMS.push({
+    //     id: `article-${article.id}` as View, // We need to cast here
+    //     label: `Article ${article.romanNumeral}`,
+    //     icon: <ArticleIcon />
+    // });
+});

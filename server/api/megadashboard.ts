@@ -13,8 +13,18 @@ export default (db: Database) => {
                 fraudCases: new Promise((resolve, reject) => db.all("SELECT * FROM fraud_cases ORDER BY timestamp DESC", (err, rows) => err ? reject(err) : resolve(rows))),
                 mlModels: new Promise((resolve, reject) => db.all("SELECT * FROM ml_models", (err, rows) => {
                     if (err) return reject(err);
-                    // Parse JSON fields
-                    const parsed = rows.map(r => ({...r, performanceHistory: JSON.parse(r.performanceHistory)}));
+                    // Parse JSON fields safely
+                    const parsed = rows.map(r => {
+                        let performanceHistory = [];
+                        try {
+                            if (r.performanceHistory) {
+                                performanceHistory = JSON.parse(r.performanceHistory);
+                            }
+                        } catch(e) {
+                            console.error(`Failed to parse performanceHistory for model ${r.id}`);
+                        }
+                        return { ...r, performanceHistory };
+                    });
                     resolve(parsed);
                 })),
                 // Add queries for other megadashboard tables here

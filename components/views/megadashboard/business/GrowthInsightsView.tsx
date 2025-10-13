@@ -24,7 +24,7 @@ const GrowthInsightsView: React.FC = () => {
             setAiSummary(response.text);
         } catch(err) { console.error(err); } finally { setIsLoading(false); }
     };
-
+    
     return (
         <div className="space-y-6">
             <h2 className="text-3xl font-bold text-white tracking-wider">Growth Insights</h2>
@@ -44,7 +44,7 @@ const GrowthInsightsView: React.FC = () => {
                 </div>
                 <Card title="AI Trend Summary">
                     <div className="flex flex-col justify-between h-full">
-                        <div className="min-h-[10rem] text-sm text-gray-300 italic">{isLoading ? 'Analyzing...' : aiSummary}</div>
+                        <div className="min-h-[12rem] text-sm text-gray-300 italic">{isLoading ? 'Analyzing...' : aiSummary}</div>
                         <button onClick={handleGenerateSummary} disabled={isLoading} className="w-full py-2 bg-cyan-600/50 hover:bg-cyan-600 rounded disabled:opacity-50">{isLoading ? '...' : 'Generate AI Summary'}</button>
                     </div>
                 </Card>

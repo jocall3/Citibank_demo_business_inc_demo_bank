@@ -16,7 +16,7 @@ const SalesPipelineView: React.FC = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     const pipelineData = useMemo(() => {
-        const stages = { Prospecting: 0, Qualification: 0, Proposal: 0, 'Closed Won': 0 };
+        const stages = { Prospecting: 0, Qualification: 0, Proposal: 0, 'Closed Won': 0 } as { [key: string]: number };
         salesDeals.forEach(deal => {
             if(deal.stage in stages) stages[deal.stage]++;
         });
@@ -28,11 +28,17 @@ const SalesPipelineView: React.FC = () => {
         ];
     }, [salesDeals]);
 
-    const kpiData = useMemo(() => ({
-        pipelineValue: salesDeals.reduce((sum, d) => d.status !== 'Closed Won' ? sum + d.value : sum, 0),
-        winRate: (salesDeals.filter(d => d.status === 'Closed Won').length / salesDeals.length) * 100,
-        avgDealSize: salesDeals.reduce((sum, d) => sum + d.value, 0) / salesDeals.length,
-    }), [salesDeals]);
+    const kpiData = useMemo(() => {
+        if (salesDeals.length === 0) return { pipelineValue: 0, winRate: 0, avgDealSize: 0 };
+        const closedWonCount = salesDeals.filter(d => d.status === 'Closed Won').length;
+        const totalClosedCount = salesDeals.filter(d => d.status.startsWith('Closed')).length;
+
+        return {
+            pipelineValue: salesDeals.reduce((sum, d) => d.status !== 'Closed Won' ? sum + d.value : sum, 0),
+            winRate: totalClosedCount > 0 ? (closedWonCount / totalClosedCount) * 100 : 0,
+            avgDealSize: salesDeals.reduce((sum, d) => sum + d.value, 0) / salesDeals.length,
+        };
+    }, [salesDeals]);
 
     const getAiProbability = async (deal: SalesDeal) => {
         setSelectedDeal(deal);

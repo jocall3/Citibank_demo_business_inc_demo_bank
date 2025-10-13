@@ -35,11 +35,11 @@ const SmartContractsView: React.FC = () => {
             {isAuditorOpen && (
                  <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 backdrop-blur-sm" onClick={() => setAuditorOpen(false)}>
                     <div className="bg-gray-800 rounded-lg shadow-2xl max-w-2xl w-full border border-gray-700" onClick={e=>e.stopPropagation()}>
-                        <div className="p-4 border-b border-gray-700"><h3 className="text-lg font-semibold text-white">AI Security Auditor</h3></div>
+                        <div className="p-4 border-b border-gray-700"><h3 className="text-lg font-semibold text-white">AI Smart Contract Auditor</h3></div>
                         <div className="p-6 space-y-4">
-                             <textarea value={code} onChange={e => setCode(e.target.value)} className="w-full h-40 bg-gray-900/50 p-2 rounded text-white font-mono text-sm" />
-                             <button onClick={handleAudit} disabled={isLoading} className="w-full py-2 bg-cyan-600 rounded disabled:opacity-50">{isLoading ? 'Auditing...' : 'Audit Code'}</button>
-                            <Card title="Audit Report"><div className="min-h-[10rem] text-sm text-gray-300 whitespace-pre-line">{isLoading ? '...' : auditReport}</div></Card>
+                            <textarea value={code} onChange={e => setCode(e.target.value)} className="w-full h-48 bg-gray-900/50 p-2 rounded font-mono text-sm" />
+                            <button onClick={handleAudit} disabled={isLoading} className="w-full py-2 bg-cyan-600 rounded disabled:opacity-50">{isLoading ? 'Auditing...' : 'Run Security Audit'}</button>
+                            <Card title="Audit Report"><div className="min-h-[10rem] max-h-60 overflow-y-auto text-sm text-gray-300 whitespace-pre-line">{isLoading ? '...' : auditReport}</div></Card>
                         </div>
                     </div>
                  </div>

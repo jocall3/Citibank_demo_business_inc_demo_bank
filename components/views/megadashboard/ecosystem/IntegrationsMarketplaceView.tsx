@@ -42,7 +42,7 @@ const IntegrationsMarketplaceView: React.FC = () => {
                         <div className="p-6 space-y-4">
                              <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Describe your integration idea..." className="w-full h-24 bg-gray-700/50 p-2 rounded text-white" />
                              <button onClick={handleGenerate} disabled={isLoading} className="w-full py-2 bg-cyan-600 rounded disabled:opacity-50">{isLoading ? 'Generating...' : 'Generate Plan'}</button>
-                            <Card title="Generated Plan"><div className="min-h-[10rem] text-sm text-gray-300 whitespace-pre-line">{isLoading ? '...' : idea}</div></Card>
+                            <Card title="Generated Plan"><div className="min-h-[10rem] max-h-60 overflow-y-auto text-sm text-gray-300 whitespace-pre-line">{isLoading ? '...' : idea}</div></Card>
                         </div>
                     </div>
                  </div>

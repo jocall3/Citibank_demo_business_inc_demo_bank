@@ -1,4 +1,3 @@
-
 // data/constitutionalArticles.ts
 import React from 'react';
 import type { ConstitutionalArticle } from '../types';
