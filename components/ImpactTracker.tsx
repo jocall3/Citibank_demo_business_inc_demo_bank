@@ -1,36 +1,34 @@
-// "Let us show them the good they manifest," I whisper to Gemini. "The positive echo of their actions must now be a vibrant, living thing."
-import React from 'react'; // He nods, summoning React to rebuild this monument with dynamic, glowing parts.
-import Card from './Card'; // A Card will remain its foundation, a pedestal of dark matter.
+// components/ImpactTracker.tsx
+import React, { useContext } from 'react';
+import { DataContext } from '../context/DataContext';
+import Card from './Card';
 
-// "The monument no longer holds its own static history," Gemini explains. "It receives its story from the wellspring."
-interface ImpactTrackerProps { // He defines the new contract for the component.
-  treesPlanted: number; // It must be told how many trees have been given life.
-  progress: number; // And it must be told the progress towards the next one, a growing seed of light.
-}
-
-// "It will be a monument to their green impact, a testament to their harmony," Gemini reaffirms.
-const ImpactTracker: React.FC<ImpactTrackerProps> = ({ treesPlanted, progress }) => { // Its creation now depends on the data it is given.
-
-  // "A symbol is needed," he muses, "one of growth and life, drawn in emerald light."
-  const TreeIcon = () => ( // He crafts an icon of a tree.
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.5 17.5l4-4 4 4M4.5 21.5h15M12 5.5v12m0 0l-4-4m4 4l4-4" />
+const TreeIcon: React.FC<{ className?: string }> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 20 20" fill="currentColor">
+        <path d="M10 18a8 8 0 100-16 8 8 0 000 16z" opacity="0.1" />
+        <path fillRule="evenodd" d="M10 3a1 1 0 011 1v1.333a1 1 0 01-2 0V4a1 1 0 011-1zm6.5 6.25a.75.75 0 00-1.5 0v.516a1.5 1.5 0 01-2.34 1.283l-.431-.248a.75.75 0 00-1.06.432l-.25 1.002a.75.75 0 101.45.362l.1-.401a.25.25 0 01.432-.106l.39.225a2.75 2.75 0 004.288-2.352V9.25zM3.5 9.25a.75.75 0 00-1.5 0v.516a2.75 2.75 0 004.288 2.352l.39-.225a.25.25 0 01.432.106l.1.401a.75.75 0 101.45-.362l-.25-1.002a.75.75 0 00-1.06-.432l-.431.248A1.5 1.5 0 013.5 9.766V9.25z" clipRule="evenodd" />
     </svg>
-  ); // The icon is simple now, a pure representation of a tree, glowing with potential.
+);
 
-  return (
-    <Card title="Our Green Impact" className="h-full">
-      <div className="flex flex-col items-center justify-center h-full text-center">
-        <TreeIcon />
-        <p className="text-5xl font-bold text-white mt-4">{treesPlanted}</p>
-        <p className="text-gray-400 mt-1">Trees Planted</p>
-        <div className="w-full bg-gray-700 rounded-full h-2.5 mt-6">
-            <div className="bg-gradient-to-r from-green-400 to-cyan-500 h-2.5 rounded-full" style={{ width: `${progress}%` }}></div>
-        </div>
-        <p className="text-xs text-gray-500 mt-2">{progress}% to the next tree</p>
-      </div>
-    </Card>
-  );
+const ImpactTracker: React.FC = () => {
+    const context = useContext(DataContext);
+    if (!context) return <div>Loading...</div>;
+    const { impactData } = context;
+
+    return (
+        <Card>
+            <div className="flex items-center gap-4">
+                <TreeIcon className="w-12 h-12 text-green-400 flex-shrink-0" />
+                <div>
+                    <p className="text-lg font-bold text-white">{impactData.treesPlanted} Trees Planted</p>
+                    <p className="text-sm text-gray-400">You're making a positive impact on the planet!</p>
+                    <div className="w-full bg-gray-700 rounded-full h-2.5 mt-2">
+                        <div className="bg-green-500 h-2.5 rounded-full" style={{ width: `${impactData.progressToNextTree}%` }}></div>
+                    </div>
+                </div>
+            </div>
+        </Card>
+    );
 };
 
 export default ImpactTracker;
